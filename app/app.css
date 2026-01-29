@@ -3,13 +3,225 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* チェーンソーマン カラーパレット */
+  --color-chainsaw-red: #DC2626;
+  --color-chainsaw-orange: #F97316;
+  --color-chainsaw-yellow: #FBBF24;
+  --color-chainsaw-dark: #0A0A0A;
+  --color-chainsaw-blood: #1A0505;
+  --color-chainsaw-cyan: #06B6D4;
 }
 
+/* ベーススタイル */
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
+  @apply bg-chainsaw-dark;
+  color-scheme: dark;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+/* カスタムアニメーション */
+@keyframes chainsaw-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor;
+    transform: scale(1);
   }
+  50% {
+    box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+  50% {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-2px) rotate(-0.5deg); }
+  20% { transform: translateX(2px) rotate(0.5deg); }
+  30% { transform: translateX(-2px) rotate(-0.5deg); }
+  40% { transform: translateX(2px) rotate(0.5deg); }
+  50% { transform: translateX(-1px); }
+  60% { transform: translateX(1px); }
+  70% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+  90% { transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes spark {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes border-glow {
+  0%, 100% {
+    border-color: #DC2626;
+    box-shadow: 0 0 5px rgba(220, 38, 38, 0.3);
+  }
+  50% {
+    border-color: #F97316;
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+  }
+}
+
+@keyframes rotate-chainsaw {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes blood-drip {
+  0% {
+    height: 0;
+    opacity: 1;
+  }
+  80% {
+    height: 20px;
+    opacity: 1;
+  }
+  100% {
+    height: 25px;
+    opacity: 0;
+  }
+}
+
+/* ユーティリティクラス */
+.animate-chainsaw-pulse {
+  animation: chainsaw-pulse 2s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-border-glow {
+  animation: border-glow 2s ease-in-out infinite;
+}
+
+.animate-rotate-chainsaw {
+  animation: rotate-chainsaw 1s linear infinite;
+}
+
+/* グラデーション背景 */
+.bg-chainsaw-gradient {
+  background: linear-gradient(135deg, #0A0A0A 0%, #1A0505 50%, #0A0A0A 100%);
+}
+
+.bg-chainsaw-button {
+  background: linear-gradient(135deg, #DC2626 0%, #F97316 100%);
+}
+
+.bg-chainsaw-button:hover {
+  background: linear-gradient(135deg, #EF4444 0%, #FB923C 100%);
+}
+
+/* テキストグロー */
+.text-glow-red {
+  text-shadow: 0 0 10px rgba(220, 38, 38, 0.8), 0 0 20px rgba(220, 38, 38, 0.5);
+}
+
+.text-glow-orange {
+  text-shadow: 0 0 10px rgba(249, 115, 22, 0.8), 0 0 20px rgba(249, 115, 22, 0.5);
+}
+
+.text-glow-yellow {
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 0 20px rgba(251, 191, 36, 0.5);
+}
+
+/* ボックスグロー */
+.box-glow-red {
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.4), 0 0 30px rgba(220, 38, 38, 0.2);
+}
+
+.box-glow-orange {
+  box-shadow: 0 0 15px rgba(249, 115, 22, 0.4), 0 0 30px rgba(249, 115, 22, 0.2);
+}
+
+/* 斜めストライプパターン */
+.stripe-pattern {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(220, 38, 38, 0.1) 10px,
+    rgba(220, 38, 38, 0.1) 20px
+  );
+}
+
+/* ホバーエフェクト */
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.5), 0 0 40px rgba(249, 115, 22, 0.3);
+}
+
+.hover-shake:hover {
+  animation: shake 0.3s ease-in-out;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* カードスタイル */
+.card-chainsaw {
+  @apply bg-gradient-to-br from-gray-900 to-chainsaw-blood border border-red-900/50 rounded-xl;
+  transition: all 0.3s ease;
+}
+
+.card-chainsaw:hover {
+  @apply border-red-600;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.3), inset 0 0 20px rgba(220, 38, 38, 0.1);
+}
+
+/* インプットスタイル */
+.input-chainsaw {
+  @apply bg-gray-900/80 border-2 border-red-900/50 rounded-lg text-gray-100;
+  transition: all 0.3s ease;
+}
+
+.input-chainsaw:focus {
+  @apply border-red-500 outline-none;
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+}
+
+/* スクロールバー */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #DC2626, #F97316);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #EF4444, #FB923C);
+}
+
+/* セレクション */
+::selection {
+  background: rgba(220, 38, 38, 0.5);
+  color: #fff;
 }
