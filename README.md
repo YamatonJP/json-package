@@ -63,18 +63,6 @@ Replicate APIによるインテリジェントな分析。
 
 ---
 
-## 🎬 Demo
-
-<div align="center">
-
-| ダッシュボード | 3Dグラフ |
-|:---:|:---:|
-| ![Dashboard](docs/demo-dashboard.gif) | ![3D Graph](docs/demo-3d-graph.gif) |
-
-</div>
-
----
-
 ## 🛠️ Tech Stack
 
 ```
